@@ -12,6 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { rateLimiter } from './middleware/rateLimiter.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import compression from 'compression';
 import { corsConfig } from './middleware/corsConfig.js';
 import analyzeRoute from './routes/analyze.js';
 import donorsRoute from './routes/donors.js';
@@ -27,6 +28,7 @@ const PORT = process.env.PORT || 8080;
 app.use(helmet({
   contentSecurityPolicy: false // False to allow Vite local dev resources easily 
 }));
+app.use(compression());
 app.use(corsConfig);
 app.use(express.json({ limit: '10mb' })); // Allow up to 10MB for Gemini vision
 app.use(morgan('combined'));

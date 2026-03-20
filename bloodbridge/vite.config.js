@@ -8,5 +8,16 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['@google/generative-ai'],
+          maps: ['./src/services/mapsService.js', './src/views/DonorMapView.js', './src/views/DispatchView.js'],
+          core: ['./src/utils/bloodCompatibility.js', './src/utils/sanitizer.js', './src/utils/piiMasker.js']
+        }
+      }
+    }
   }
 });
